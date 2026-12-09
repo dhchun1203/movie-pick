@@ -1,3 +1,4 @@
+import CastList from "./components/CastList";
 import Header from "./components/Header";
 import MovieInfo from "./components/MovieInfo";
 import Synopsis from "./components/Synopsis";
@@ -10,6 +11,7 @@ function App() {
             <main className="max-w-5xl mx-auto px-4 py-10 space-y-12">
                 <MovieInfo movie={mainMovie} />
                 <Synopsis synopsis={mainMovie.synopsis} />
+                <CastList cast={mainMovie.cast} />
             </main>
         </div>
     );
