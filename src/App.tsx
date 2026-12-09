@@ -1,4 +1,5 @@
 import CastList from "./components/CastList";
+import Footer from "./components/Footer";
 import Header from "./components/Header";
 import MovieInfo from "./components/MovieInfo";
 import RecommendedMovies from "./components/RecommendedMovies";
@@ -17,6 +18,7 @@ function App() {
                 <ReviewList reviews={mainMovie.reviews} />
                 <RecommendedMovies movies={recommendedMovies} />
             </main>
+            <Footer />
         </div>
     );
 }
