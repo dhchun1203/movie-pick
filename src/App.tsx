@@ -1,6 +1,7 @@
 import CastList from "./components/CastList";
 import Header from "./components/Header";
 import MovieInfo from "./components/MovieInfo";
+import ReviewList from "./components/ReviewList";
 import Synopsis from "./components/Synopsis";
 import { mainMovie } from "./data/movies";
 
@@ -12,6 +13,7 @@ function App() {
                 <MovieInfo movie={mainMovie} />
                 <Synopsis synopsis={mainMovie.synopsis} />
                 <CastList cast={mainMovie.cast} />
+                <ReviewList reviews={mainMovie.reviews} />
             </main>
         </div>
     );
