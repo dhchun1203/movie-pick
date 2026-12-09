@@ -1,5 +1,6 @@
 import Header from "./components/Header";
 import MovieInfo from "./components/MovieInfo";
+import Synopsis from "./components/Synopsis";
 import { mainMovie } from "./data/movies";
 
 function App() {
@@ -8,6 +9,7 @@ function App() {
             <Header />
             <main className="max-w-5xl mx-auto px-4 py-10 space-y-12">
                 <MovieInfo movie={mainMovie} />
+                <Synopsis synopsis={mainMovie.synopsis} />
             </main>
         </div>
     );
