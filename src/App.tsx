@@ -1,13 +1,17 @@
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import { useState, useEffect } from "react";
-import type { LoadStatus, Movie } from "./types";
+import type { Genre, LoadStatus, Movie } from "./types";
 import MovieList from "./components/MovieList";
+import SearchBar from "./components/SearchBar";
+import GenreFilter from "./components/GenreFilter";
 
 function App() {
     const [movies, setMovies] = useState<Movie[]>([]);
     const [status, setStatus] = useState<LoadStatus>("loading");
     const [errorMessage, setErrorMessage] = useState<string>("");
+    const [keyword, setKeyword] = useState("");
+    const [genre, setGenre] = useState<Genre | "전체">("전체");
 
     async function loadMovies() {
         setStatus("loading");
@@ -31,6 +35,16 @@ function App() {
         loadMovies();
     }, []);
 
+    const visibleMovies = movies.filter((movie) => {
+        const titleMatch = movie.title
+            .toLowerCase()
+            .includes(keyword.toLowerCase());
+        const genreMatch =
+            genre === "전체" ||
+            movie.genre.toLowerCase().includes(genre.toLowerCase());
+        return titleMatch && genreMatch;
+    });
+
     return (
         <div className="min-h-screen bg-slate-900 text-white">
             <Header />
@@ -47,7 +61,16 @@ function App() {
                         </button>
                     </div>
                 )}
-                {status === "success" && <MovieList movies={movies} />}
+                {status === "success" && (
+                    <div className="space-y-6">
+                        <SearchBar
+                            keyword={keyword}
+                            onKeywordChange={setKeyword}
+                        />
+                        <GenreFilter genre={genre} onGenreChange={setGenre} />
+                        <MovieList movies={visibleMovies} />
+                    </div>
+                )}
             </main>
             <Footer />
         </div>
