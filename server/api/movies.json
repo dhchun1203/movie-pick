@@ -1,0 +1,155 @@
+[
+    {
+        "id": 1,
+        "title": "달의 뒷면 우체국",
+        "year": 2026,
+        "genre": "SF",
+        "runtime": 124,
+        "director": "윤서진",
+        "ageRating": "12세",
+        "status": "상영중",
+        "synopsis": "달 뒷면 기지의 마지막 우체부 이안은 지구로 가지 못한 편지 3,000통을 맡고 있다. 기지 폐쇄를 일주일 앞두고, 30년 전 부치지 못한 편지 한 통의 주인이 기지를 찾아온다.",
+        "posterColor": "from-indigo-500 to-purple-700",
+        "cast": [
+            {
+                "name": "강지후",
+                "role": "우체부 이안"
+            },
+            {
+                "name": "송하린",
+                "role": "통신기사 미래"
+            },
+            {
+                "name": "오태경",
+                "role": "기지 국장 한도"
+            }
+        ],
+        "reviews": [
+            {
+                "id": 1,
+                "rating": 5,
+                "content": "마지막 편지 장면에서 울었어요.",
+                "author": "영화광"
+            },
+            {
+                "id": 2,
+                "rating": 4,
+                "content": "달 표면 연출이 정말 멋졌어요.",
+                "author": "밤산책"
+            },
+            {
+                "id": 3,
+                "rating": 4,
+                "content": "중반이 조금 느리지만 결말이 좋았어요.",
+                "author": "팝콘러버"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "여름 끝의 라디오",
+        "year": 2025,
+        "genre": "드라마",
+        "runtime": 108,
+        "director": "민가온",
+        "ageRating": "전체관람가",
+        "status": "상영종료",
+        "synopsis": "폐국을 앞둔 시골 라디오 방송국의 DJ 정우는 마지막 방송 일주일 동안 30년 치 사연 엽서를 다시 읽는다. 엽서 속 한 청취자를 찾아 나서며 마을 사람들의 여름이 하나씩 이어진다.",
+        "posterColor": "from-sky-400 to-emerald-500",
+        "cast": [
+            {
+                "name": "문하준",
+                "role": "DJ 정우"
+            },
+            {
+                "name": "이서아",
+                "role": "작가 은솔"
+            },
+            {
+                "name": "박도경",
+                "role": "방송국 국장 만석"
+            }
+        ],
+        "reviews": [
+            {
+                "id": 4,
+                "rating": 5,
+                "content": "라디오 사연 장면이 오래 남아요.",
+                "author": "노을빛"
+            },
+            {
+                "id": 5,
+                "rating": 4,
+                "content": "잔잔하지만 끝까지 따뜻해요.",
+                "author": "주말극장"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "골목 탐정 사무소",
+        "year": 2026,
+        "genre": "코미디",
+        "runtime": 96,
+        "director": "서도윤",
+        "ageRating": "12세",
+        "status": "상영중",
+        "synopsis": "동네 분실물만 찾아 주던 탐정 고결에게 처음으로 큰 사건이 들어온다. 사라진 것은 시장 상인회의 금고, 용의자는 골목 사람 전부다.",
+        "posterColor": "from-amber-300 to-orange-600",
+        "cast": [
+            {
+                "name": "최민결",
+                "role": "탐정 고결"
+            },
+            {
+                "name": "한소미",
+                "role": "조수 나리"
+            },
+            {
+                "name": "장태호",
+                "role": "세탁소 사장 봉식"
+            }
+        ],
+        "reviews": [
+            {
+                "id": 6,
+                "rating": 4,
+                "content": "웃다가 범인 맞히는 재미가 있어요.",
+                "author": "동네주민"
+            },
+            {
+                "id": 7,
+                "rating": 3,
+                "content": "후반 추격전이 조금 길어요.",
+                "author": "심야상영"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "검은 숲의 약속",
+        "year": 2027,
+        "genre": "스릴러",
+        "runtime": 131,
+        "director": "한유리",
+        "ageRating": "청소년관람불가",
+        "status": "개봉예정",
+        "synopsis": "10년 전 숲에서 사라진 친구 다온에게서 편지가 온다. 약속 장소였던 산장에 모인 세 사람은 그날 밤의 기억이 서로 다르다는 것을 알게 된다.",
+        "posterColor": "from-slate-600 to-gray-900",
+        "cast": [
+            {
+                "name": "윤채원",
+                "role": "친구 다온"
+            },
+            {
+                "name": "서지안",
+                "role": "형사 무진"
+            },
+            {
+                "name": "김하율",
+                "role": "산장 주인 연회"
+            }
+        ],
+        "reviews": []
+    }
+]
