@@ -2,6 +2,7 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import { useState, useEffect } from "react";
 import type { LoadStatus, Movie } from "./types";
+import MovieList from "./components/MovieList";
 
 function App() {
     const [movies, setMovies] = useState<Movie[]>([]);
@@ -46,7 +47,7 @@ function App() {
                         </button>
                     </div>
                 )}
-                {status === "success" && <p>영화 {movies.length}편</p>}
+                {status === "success" && <MovieList movies={movies} />}
             </main>
             <Footer />
         </div>
