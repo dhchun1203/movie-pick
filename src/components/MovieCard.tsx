@@ -3,11 +3,15 @@ import { formatRuntime, getAverageRating } from "../utils/movie";
 
 type MovieCardProps = {
     movie: Movie;
+    onSelect: () => void;
 };
 
-function MovieCard({ movie }: MovieCardProps) {
+function MovieCard({ movie, onSelect }: MovieCardProps) {
     return (
-        <div className="rounded-lg bg-slate-800 overflow-hidden">
+        <div
+            className="cursor-pointer rounded-lg bg-slate-800 overflow-hidden"
+            onClick={onSelect}
+        >
             <div
                 className={`h-40 flex items-center p-4 justify-center bg-linear-to-br ${movie.posterColor}`}
             >

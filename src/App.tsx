@@ -5,6 +5,7 @@ import type { Genre, LoadStatus, Movie } from "./types";
 import MovieList from "./components/MovieList";
 import SearchBar from "./components/SearchBar";
 import GenreFilter from "./components/GenreFilter";
+import MovieDetail from "./components/MovieDetail";
 
 function App() {
     const [movies, setMovies] = useState<Movie[]>([]);
@@ -12,6 +13,7 @@ function App() {
     const [errorMessage, setErrorMessage] = useState<string>("");
     const [keyword, setKeyword] = useState("");
     const [genre, setGenre] = useState<Genre | "전체">("전체");
+    const [selectedId, setSelectedId] = useState<number | null>(null);
 
     async function loadMovies() {
         setStatus("loading");
@@ -40,10 +42,12 @@ function App() {
             .toLowerCase()
             .includes(keyword.toLowerCase());
         const genreMatch =
-            genre === "전체" ||
+            genre === "전체" || // 전체면 그냥 true를 반환해부리네
             movie.genre.toLowerCase().includes(genre.toLowerCase());
         return titleMatch && genreMatch;
     });
+
+    const selectedMovie = movies.find((movie) => movie.id === selectedId);
 
     return (
         <div className="min-h-screen bg-slate-900 text-white">
@@ -61,16 +65,28 @@ function App() {
                         </button>
                     </div>
                 )}
-                {status === "success" && (
-                    <div className="space-y-6">
-                        <SearchBar
-                            keyword={keyword}
-                            onKeywordChange={setKeyword}
+                {status === "success" &&
+                    (selectedMovie ? (
+                        <MovieDetail
+                            movie={selectedMovie}
+                            onBack={() => setSelectedId(null)}
                         />
-                        <GenreFilter genre={genre} onGenreChange={setGenre} />
-                        <MovieList movies={visibleMovies} />
-                    </div>
-                )}
+                    ) : (
+                        <div className="space-y-6">
+                            <SearchBar
+                                keyword={keyword}
+                                onKeywordChange={setKeyword}
+                            />
+                            <GenreFilter
+                                genre={genre}
+                                onGenreChange={setGenre}
+                            />
+                            <MovieList
+                                movies={visibleMovies}
+                                onSelect={setSelectedId}
+                            />
+                        </div>
+                    ))}
             </main>
             <Footer />
         </div>
