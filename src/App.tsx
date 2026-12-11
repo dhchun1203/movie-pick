@@ -89,6 +89,10 @@ function App() {
                         <MovieDetail
                             movie={selectedMovie}
                             onBack={() => setSelectedId(null)}
+                            isFavorite={favoriteIds.includes(selectedMovie.id)}
+                            onToggleFavorite={() =>
+                                toggleFavorite(selectedMovie.id)
+                            }
                         />
                     ) : (
                         <div className="space-y-6">

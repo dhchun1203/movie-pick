@@ -4,7 +4,17 @@ import MovieInfo from "./MovieInfo";
 import ReviewList from "./ReviewList";
 import Synopsis from "./Synopsis";
 
-function MovieDetail({ movie, onBack }: { movie: Movie; onBack: () => void }) {
+function MovieDetail({
+    movie,
+    onBack,
+    isFavorite,
+    onToggleFavorite,
+}: {
+    movie: Movie;
+    onBack: () => void;
+    isFavorite: boolean;
+    onToggleFavorite: () => void;
+}) {
     return (
         <div className="space-y-12">
             <button
@@ -13,7 +23,11 @@ function MovieDetail({ movie, onBack }: { movie: Movie; onBack: () => void }) {
             >
                 ⬅️ 목록으로
             </button>
-            <MovieInfo movie={movie} />
+            <MovieInfo
+                movie={movie}
+                isFavorite={isFavorite}
+                onToggleFavorite={onToggleFavorite}
+            />
             <Synopsis synopsis={movie.synopsis} />
             <CastList cast={movie.cast} />
             <ReviewList reviews={movie.reviews} />

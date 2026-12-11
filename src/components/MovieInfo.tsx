@@ -5,7 +5,15 @@ import {
     getRatingBadgeClass,
 } from "../utils/movie";
 
-function MovieInfo({ movie }: { movie: Movie }) {
+function MovieInfo({
+    movie,
+    isFavorite,
+    onToggleFavorite,
+}: {
+    movie: Movie;
+    isFavorite: boolean;
+    onToggleFavorite: () => void;
+}) {
     return (
         <section className="flex flex-col md:flex-row gap-8 items-center md:items-start">
             <div
@@ -38,6 +46,16 @@ function MovieInfo({ movie }: { movie: Movie }) {
                         / 5 (리뷰 {movie.reviews.length}개)
                     </span>
                 </p>
+                <button
+                    className={`rounded-lg px-4 py-2 text-sm font-bold cursor-pointer ${
+                        isFavorite
+                            ? "bg-pink-500 text-white"
+                            : "bg-slate-800 text-gray-200"
+                    }`}
+                    onClick={onToggleFavorite}
+                >
+                    {isFavorite ? "♥ 찜 해제" : "♡ 찜하기"}
+                </button>
             </div>
         </section>
     );
