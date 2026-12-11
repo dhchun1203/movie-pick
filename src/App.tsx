@@ -18,6 +18,7 @@ function App() {
         const saved = localStorage.getItem("movie-pick-favorites");
         return saved ? JSON.parse(saved) : [];
     });
+    const [showFavorites, setShowFavorite] = useState<boolean>(false);
 
     useEffect(() => {
         localStorage.setItem(
@@ -63,14 +64,26 @@ function App() {
         const genreMatch =
             genre === "전체" || // 전체면 그냥 true를 반환해부리네
             movie.genre.toLowerCase().includes(genre.toLowerCase());
-        return titleMatch && genreMatch;
+        const favoriteMatch = !showFavorites || favoriteIds.includes(movie.id);
+        return titleMatch && genreMatch && favoriteMatch;
     });
 
     const selectedMovie = movies.find((movie) => movie.id === selectedId);
 
     return (
         <div className="min-h-screen bg-slate-900 text-white">
-            <Header />
+            <Header
+                favoriteCount={favoriteIds.length}
+                showFavorites={showFavorites}
+                onShowList={() => {
+                    setShowFavorite(false);
+                    setSelectedId(null);
+                }}
+                onShowFavorites={() => {
+                    setShowFavorite(true);
+                    setSelectedId(null);
+                }}
+            />
             <main className="max-w-5xl mx-auto px-4 py-10 space-y-12">
                 {status === "loading" && <p>불러오는 중...</p>}
                 {status === "error" && (
