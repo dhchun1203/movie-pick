@@ -14,6 +14,25 @@ function App() {
     const [keyword, setKeyword] = useState("");
     const [genre, setGenre] = useState<Genre | "전체">("전체");
     const [selectedId, setSelectedId] = useState<number | null>(null);
+    const [favoriteIds, setFavoriteIds] = useState<number[]>(() => {
+        const saved = localStorage.getItem("movie-pick-favorites");
+        return saved ? JSON.parse(saved) : [];
+    });
+
+    useEffect(() => {
+        localStorage.setItem(
+            "movie-pick-favorites",
+            JSON.stringify(favoriteIds),
+        );
+    }, [favoriteIds]);
+
+    function toggleFavorite(id: number) {
+        setFavoriteIds((prev) => {
+            return prev.includes(id)
+                ? prev.filter((p) => p !== id)
+                : [...prev, id];
+        });
+    }
 
     async function loadMovies() {
         setStatus("loading");
@@ -84,6 +103,8 @@ function App() {
                             <MovieList
                                 movies={visibleMovies}
                                 onSelect={setSelectedId}
+                                favoriteIds={favoriteIds}
+                                onToggleFavorite={toggleFavorite}
                             />
                         </div>
                     ))}

@@ -4,9 +4,13 @@ import MovieCard from "./MovieCard";
 function MovieList({
     movies,
     onSelect,
+    favoriteIds,
+    onToggleFavorite,
 }: {
     movies: Movie[];
     onSelect: (id: number) => void;
+    favoriteIds: number[];
+    onToggleFavorite: (id: number) => void;
 }) {
     if (movies.length === 0) {
         return <p className="text-gray-400">검색 결과가 없습니다</p>;
@@ -19,6 +23,8 @@ function MovieList({
                         key={movie.id}
                         movie={movie}
                         onSelect={() => onSelect(movie.id)}
+                        isFavorite={favoriteIds.includes(movie.id)}
+                        onToggleFavorite={() => onToggleFavorite(movie.id)}
                     />
                 );
             })}
